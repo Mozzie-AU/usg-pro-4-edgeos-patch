@@ -1,0 +1,23 @@
+# Rollback material and device dumps: never in git
+*.img
+*.img.gz
+*.img.gz.sha256
+*.bin
+backup-nor/
+usgpro4-info.txt
+
+# Vendor firmware and anything derived from it or from the device
+downloads/
+work/
+build/
+*.tar
+*.tar.gz
+*.squashfs
+squashfs.*
+vmlinux*
+config.boot
+
+# Tooling
+.venv/
+__pycache__/
+*.pyc
