@@ -12,10 +12,11 @@ Not affiliated with or endorsed by Ubiquiti. This repository contains **no Ubiqu
 - Hardware offload. LAN to WAN through firewall and NAT, iperf3: **940 Mb/s up, 896 Mb/s down at about 25% CPU**. With offload off, 730 to 850 Mb/s at 100% CPU. VLAN and PPPoE also reach line rate with their offload enabled.
 - Front panel LED: white flashing while booting, blue once the config has loaded, the same patterns as the USG firmware (`notes/06-front-panel-led.md`).
 - Temperatures and fan readings under `/sys/module/ubnt_platform/`.
+- SFP modules in both WAN combo ports (tested with two 1000BASE-T copper SFPs: Finisar FCLF8522 and Cisco GLC-T). Detected with their vendor, part and serial data under `/sys/module/ubnt_platform/eth2|eth3/`, 1 Gb/s link, DHCP, and line rate with offload: 936 to 941 Mb/s up, 896 Mb/s down at about 25% CPU.
 - DHCP server, DNS forwarding, NTP, firewall, NAT, port forwarding: the normal EdgeOS features.
 - Upgrade and rollback with EdgeOS's own image tools (two images on the eMMC).
 
-Not tested yet: SFP modules in the WAN1/WAN2 combo ports (the code paths are patched but no module has been tried), other board revisions, the 8-port UGW8 variant, EdgeOS releases other than 3.0.1 and 2.0.9-hotfix.7.
+Not tested yet: fibre SFP modules (only copper ones so far), other board revisions, the 8-port UGW8 variant, EdgeOS releases other than 3.0.1 and 2.0.9-hotfix.7.
 
 ## Warnings
 - **Never write the NOR flash** (`/dev/mtd*`). It holds U-Boot and the board's EEPROM data. If it is damaged, recovery needs EJTAG. Stock EdgeOS for the ERPro-8 flashes its own U-Boot on boot if it thinks it is on an e200 board; this build removes that, and `add system boot-image` is refused. Don't add it back.
